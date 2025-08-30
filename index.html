@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Random Button Generator</title>
+    <meta name="color-scheme" content="light dark">
+    <style>
+        body {
+            user-select: none;
+            background-color: #ffffff;
+            color: #333333;
+            font-family: system-ui, 'Segoe UI', -apple-system, Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            margin: 0;
+            padding: 0;
+            height: 90vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        h1, h2, h3, h4, h5, h6 {
+            color: #000000;
+            margin: 0 0 1rem 0;
+        }
+        p {
+            margin: 0 0 1.5rem 0;
+        }
+        button {
+            background-color: #f0f0f0;
+            color: #333333;
+            border: 1px solid #ccc;
+            border-radius: 0.4rem;
+            padding: 0.5rem 0.9rem;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            cursor: crosshair;
+            background-color: #e0e0e0;
+            border-color: #bbb;
+        }
+        @media (prefers-color-scheme: dark) {
+            body {
+                background-color: #000000;
+                color: #e0e0e0;
+            }
+            h1, h2, h3, h4, h5, h6 {
+                color: #ffffff;
+            }
+            button {
+                background-color: #333333;
+                color: #e0e0e0;
+                border: 1px solid #555555;
+                transition: all 0.3s ease;
+            }
+            button:hover {
+                background-color: #555555;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Random Button with JavaScript</h1>
+    <p>Click the button to generate a new button at a random position.</p>
+    <button>Click me!</button>
+    <script>
+        let i = 0;
+        document.addEventListener("click", ({ target }) => {
+            if (target.tagName === "BUTTON") {
+                const newButton = document.createElement("button");
+                newButton.textContent = `Click ${++i}! `;
+                document.body.appendChild(newButton);
+                const rect = newButton.getBoundingClientRect();
+                const maxLeft = window.innerWidth - rect.width;
+                const maxTop = window.innerHeight - rect.height;
+                newButton.style.position = "absolute";
+                newButton.style.left = `${Math.random() * maxLeft}px`;
+                newButton.style.top = `${Math.random() * maxTop}px`;
+            }
+        });
+    </script>
+    <!-- <script src="button.js"></script>
+    <link rel="stylesheet" href="button.css"> -->
+</body>
+</html>
